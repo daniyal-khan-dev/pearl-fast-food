@@ -1295,13 +1295,22 @@ document.addEventListener('DOMContentLoaded', function () {
         if (path.startsWith('http')) return path;
 
         // Otherwise, prepend your Netlify domain
-        return `https://daniyal-khan-pearl-fast-food.netlify.app/${path}`;
+        return `https://pearl-fast-food.daniyal-khan.com/${path}`;
     }
 });
 
 
 document.getElementById("contactForm").addEventListener("submit", async function (e) {
     e.preventDefault();
+
+    const submitBtn = document.getElementById("submitBtn");
+    const btnText = document.getElementById("btnText");
+    const btnLoader = document.getElementById("btnLoader");
+
+    // Disable button & show loader
+    submitBtn.disabled = true;
+    btnText.style.display = "none";
+    btnLoader.style.display = "inline-flex";
 
     const templateParams = {
         contact_name: document.getElementById("contact_name").value,
@@ -1312,28 +1321,37 @@ document.getElementById("contactForm").addEventListener("submit", async function
     };
 
     try {
-        const response = await emailjs.send(
+        await emailjs.send(
             "service_78wqczi",
             "template_ea3zezb",
             templateParams
         );
 
         Swal.fire({
-            title: 'success !',
-            text: '✅ Message sent successfully!',
-            icon: 'success',
-            confirmButtonColor: '#27ae60',
-            confirmButtonText: 'Continue'
+            title: "Success!",
+            text: "✅ Message sent successfully!",
+            icon: "success",
+            confirmButtonColor: "#27ae60",
+            confirmButtonText: "Continue"
         });
+
         document.getElementById("contactForm").reset();
+
     } catch (error) {
         console.error("Error sending contact message:", error);
+
         Swal.fire({
-            title: 'Error!',
-            text: '❌ Failed to send message. Please try again later.',
-            icon: 'error',
-            confirmButtonColor: '#27ae60',
-            confirmButtonText: 'Try Again'
+            title: "Error!",
+            text: "❌ Failed to send message. Please try again later.",
+            icon: "error",
+            confirmButtonColor: "#27ae60",
+            confirmButtonText: "Try Again"
         });
+
+    } finally {
+        // Enable button & hide loader
+        submitBtn.disabled = false;
+        btnText.style.display = "inline";
+        btnLoader.style.display = "none";
     }
 });

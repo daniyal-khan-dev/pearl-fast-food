@@ -563,6 +563,17 @@ header .icons a {
 .contact form .btn {
     margin-top: 0;
 }
+
+button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+#btnLoader {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
 /* Contact Section CSS End */
 
 
